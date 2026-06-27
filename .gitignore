@@ -1,0 +1,27 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+
+# Local databases
+*.sqlite3
+*.db
+
+# Django local settings / media
+lims_portal/media/
+db.sqlite3
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Agent files
+task.md
+walkthrough.md
+implementation_plan.md

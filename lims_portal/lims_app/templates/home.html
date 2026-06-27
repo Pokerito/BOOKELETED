@@ -1,47 +1,167 @@
-<!DOCTYPE html>
 {% extends "index.html" %}
 {% load static %}
 
 {% block main_content %}
-<main role="main">
-<div class="jumbotron">
-<div class="container d-flex align-items-center">
-    <img src="{% static 'LIMS_LOGO.png' %}" alt="LIMS Logo" height="150" class="me-4">
-    <div>
-    <h1 class="display-4">Hello, Readers!</h1>
-    <p>Welcome to City library. We have a large collection of books to cater the reading needs of all kind of readers</p>
-      <p><a role="button" href="#" class="btn btn-primary btn-lg">Browse our collection >></a></p>
+<!-- Welcome Jumbotron -->
+<div class="glass-panel p-5 mb-4 position-relative overflow-hidden info-card">
+  <div class="row align-items-center">
+    <div class="col-md-8 position-relative" style="z-index: 2;">
+      <h1 class="display-5 text-white brand-font mb-2">Hello, {{ request.session.username }}!</h1>
+      <p class="lead text-secondary">Welcome to <span class="text-white fw-semibold">BOOKELETED</span>. We offer a curated space featuring flexible collections, real-time transaction updates, and dynamic reading logs.</p>
+      <div class="d-flex gap-3 mt-4">
+        <a href="/books" class="btn btn-gradient btn-lg d-flex align-items-center gap-2">
+          <i class="bi bi-compass"></i> Browse Books Catalog
+        </a>
+        <a href="/my-bag" class="btn btn-glass btn-lg d-flex align-items-center gap-2">
+          <i class="bi bi-bag-heart"></i> View My Bag
+        </a>
+      </div>
     </div>
-</div>
-</div>
-<div class="container">
-  <div class="row">
-    <div class="col">
-      <h2>Why Reading is important?</h2>
-      <p>Reading is important because it helps us learn, grow, and see the world in new ways. It improves focus, builds vocabulary, and sparks imagination. Whether for fun or study, reading helps us understand more and express ourselves better.</p>
-    </div>
-    <div class="col">
-      <h2>Key Benefits</h2>
-      <ul>
-  <li>Improves focus and concentration</li>
-  <li>Enhances vocabulary and language skills</li>
-  <li>Boosts imagination and creativity</li>
-  <li>Strengthens memory and cognitive function</li>
-  <li>Reduces stress and promotes relaxation</li>
-  <li>Builds knowledge and understanding</li>
-  <li>Improves communication and writing skills</li>
-</ul>
-    </div>
-    <div class="col">
-      <h2>Thought of the Day</h2>
-      <p>"A reader lives a thousand lives before he dies. The man who never reads lives only one."
-— George R.R. Martin</p>
+    <div class="col-md-4 text-center mt-4 mt-md-0 d-none d-md-block" style="z-index: 2;">
+      <div class="p-3 bg-white bg-opacity-5 rounded-circle d-inline-block border border-secondary border-opacity-10">
+        <i class="bi bi-book-half" style="font-size: 6rem; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+      </div>
     </div>
   </div>
-  <hr>
 </div>
-  </main>
-<footer class="container">
-  <p>@City Library 2025</p>
-</footer>
-  {% endblock %}
+
+<!-- Statistics Cards -->
+<div class="row g-4 mb-5">
+  <!-- Total Books -->
+  <div class="col-6 col-lg-3">
+    <div class="glass-panel p-4 info-card h-100 d-flex flex-column justify-content-between position-relative overflow-hidden">
+      <div class="d-flex justify-content-between align-items-start mb-3">
+        <div>
+          <span class="text-secondary small fw-semibold text-uppercase tracking-wider">Total Catalog</span>
+          <h3 class="text-white mt-1 mb-0 display-6 fw-bold">{{ total_books }}</h3>
+        </div>
+        <div class="p-2 rounded-3 text-indigo" style="background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.25);">
+          <i class="bi bi-journals fs-4 text-primary"></i>
+        </div>
+      </div>
+      <div class="small text-secondary pt-2 border-top border-secondary border-opacity-10 d-flex align-items-center gap-1">
+        <i class="bi bi-plus-circle text-primary"></i> Available books
+      </div>
+    </div>
+  </div>
+
+  <!-- Active Rentals -->
+  <div class="col-6 col-lg-3">
+    <div class="glass-panel p-4 info-card h-100 d-flex flex-column justify-content-between position-relative overflow-hidden">
+      <div class="d-flex justify-content-between align-items-start mb-3">
+        <div>
+          <span class="text-secondary small fw-semibold text-uppercase tracking-wider">Active Rentals</span>
+          <h3 class="text-white mt-1 mb-0 display-6 fw-bold">{{ active_rentals }}</h3>
+        </div>
+        <div class="p-2 rounded-3 text-cyan" style="background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.25);">
+          <i class="bi bi-arrow-left-right fs-4 text-info"></i>
+        </div>
+      </div>
+      <div class="small text-secondary pt-2 border-top border-secondary border-opacity-10 d-flex align-items-center gap-1">
+        <i class="bi bi-clock-history text-info"></i> Currently borrowed
+      </div>
+    </div>
+  </div>
+
+  <!-- Overdue Books -->
+  <div class="col-6 col-lg-3">
+    <div class="glass-panel p-4 info-card h-100 d-flex flex-column justify-content-between position-relative overflow-hidden">
+      <div class="d-flex justify-content-between align-items-start mb-3">
+        <div>
+          <span class="text-secondary small fw-semibold text-uppercase tracking-wider">Overdue Alerts</span>
+          <h3 class="text-white mt-1 mb-0 display-6 fw-bold">{{ overdue_rentals }}</h3>
+        </div>
+        <div class="p-2 rounded-3 text-rose" style="background: rgba(244, 63, 94, 0.15); border: 1px solid rgba(244, 63, 94, 0.25);">
+          <i class="bi bi-exclamation-octagon fs-4 text-danger"></i>
+        </div>
+      </div>
+      <div class="small text-secondary pt-2 border-top border-secondary border-opacity-10 d-flex align-items-center gap-1">
+        <i class="bi bi-shield-exclamation text-danger"></i> Fines accumulating
+      </div>
+    </div>
+  </div>
+
+  <!-- Active Readers -->
+  <div class="col-6 col-lg-3">
+    <div class="glass-panel p-4 info-card h-100 d-flex flex-column justify-content-between position-relative overflow-hidden">
+      <div class="d-flex justify-content-between align-items-start mb-3">
+        <div>
+          <span class="text-secondary small fw-semibold text-uppercase tracking-wider">Active Readers</span>
+          <h3 class="text-white mt-1 mb-0 display-6 fw-bold">{{ total_readers }}</h3>
+        </div>
+        <div class="p-2 rounded-3 text-emerald" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.25);">
+          <i class="bi bi-people fs-4 text-success"></i>
+        </div>
+      </div>
+      <div class="small text-secondary pt-2 border-top border-secondary border-opacity-10 d-flex align-items-center gap-1">
+        <i class="bi bi-check-circle text-success"></i> Registered accounts
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- Recently Added Books -->
+  <div class="col-lg-8">
+    <div class="glass-panel p-4 h-100">
+      <h3 class="text-white brand-font mb-4 d-flex align-items-center gap-2">
+        <i class="bi bi-sparkles text-warning"></i> Recently Added Books
+      </h3>
+      {% if recent_books %}
+        <div class="row row-cols-1 row-cols-md-2 g-3">
+          {% for book in recent_books %}
+            <div class="col">
+              <div class="p-3 rounded-3 h-100 border border-secondary border-opacity-10 bg-white bg-opacity-5 d-flex gap-3 align-items-center">
+                <div class="p-3 bg-secondary bg-opacity-20 rounded-3 text-center d-flex align-items-center justify-content-center" style="width: 55px; height: 75px;">
+                  <i class="bi bi-book-fill fs-3 text-secondary"></i>
+                </div>
+                <div class="overflow-hidden">
+                  <h6 class="text-white fw-bold mb-1 text-truncate">{{ book.title }}</h6>
+                  <p class="text-secondary small mb-1 text-truncate">by {{ book.author }}</p>
+                  <span class="badge rounded-pill bg-dark text-secondary border border-secondary border-opacity-20">{{ book.category }}</span>
+                  {% if book.status == 'available' %}
+                    <span class="badge rounded-pill bg-success bg-opacity-10 text-success border border-success border-opacity-25 small px-2">Available</span>
+                  {% else %}
+                    <span class="badge rounded-pill bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25 small px-2">Rented</span>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="text-center py-5 text-secondary">
+          <i class="bi bi-journal-x fs-1 mb-3"></i>
+          <p>No books added to the catalog yet.</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Thought of the Day & Benefits -->
+  <div class="col-lg-4">
+    <div class="glass-panel p-4 mb-4">
+      <h4 class="text-white brand-font mb-3"><i class="bi bi-quote text-primary"></i> Thought of the Day</h4>
+      <figure class="mb-0">
+        <blockquote class="blockquote text-secondary small">
+          <p>"A reader lives a thousand lives before he dies. The man who never reads lives only one."</p>
+        </blockquote>
+        <figcaption class="blockquote-footer text-end mt-1 text-secondary font-monospace small">
+          George R.R. Martin
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="glass-panel p-4">
+      <h4 class="text-white brand-font mb-3"><i class="bi bi-lightbulb text-warning"></i> Key Benefits of Reading</h4>
+      <ul class="list-unstyled text-secondary small d-flex flex-column gap-2 mb-0">
+        <li class="d-flex align-items-center gap-2"><i class="bi bi-check2-circle text-success"></i> Improves focus and concentration</li>
+        <li class="d-flex align-items-center gap-2"><i class="bi bi-check2-circle text-success"></i> Enhances vocabulary & language skills</li>
+        <li class="d-flex align-items-center gap-2"><i class="bi bi-check2-circle text-success"></i> Boosts imagination & creative thinking</li>
+        <li class="d-flex align-items-center gap-2"><i class="bi bi-check2-circle text-success"></i> Strengthens memory & cognitive function</li>
+        <li class="d-flex align-items-center gap-2"><i class="bi bi-check2-circle text-success"></i> Reduces stress & promotes relaxation</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

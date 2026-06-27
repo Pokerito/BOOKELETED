@@ -1,0 +1,152 @@
+{% extends "index.html" %}
+{% load static %}
+
+{% block main_content %}
+<div class="row align-items-center mb-4">
+  <div class="col-md-6">
+    <h2 class="text-white brand-font mb-1"><i class="bi bi-person-vcard text-primary"></i> My Profile</h2>
+    <p class="text-secondary small mb-0">Your account details and activity summary</p>
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- Account Information Card -->
+  <div class="col-lg-5">
+    <div class="glass-panel p-5 h-100 d-flex flex-column align-items-center text-center info-card">
+      <!-- Avatar -->
+      <div class="mb-4 p-4 rounded-circle d-inline-flex align-items-center justify-content-center" style="background: var(--accent-gradient); width: 100px; height: 100px;">
+        <i class="bi bi-person-fill text-white" style="font-size: 3rem;"></i>
+      </div>
+      
+      <h3 class="text-white brand-font mb-1">{{ user.username }}</h3>
+      <span class="role-badge {% if user.role == 'admin' %}role-admin{% else %}role-reader{% endif %} mb-3" style="font-size: 0.85rem; padding: 4px 14px;">
+        {{ user.role }}
+      </span>
+      
+      <div class="w-100 mt-3 pt-3 border-top border-secondary border-opacity-10">
+        <div class="d-flex justify-content-between py-2 border-bottom border-secondary border-opacity-10">
+          <span class="text-secondary small"><i class="bi bi-envelope me-2"></i> Email</span>
+          <span class="text-white small fw-semibold">{{ user.email }}</span>
+        </div>
+        <div class="d-flex justify-content-between py-2 border-bottom border-secondary border-opacity-10">
+          <span class="text-secondary small"><i class="bi bi-shield-lock me-2"></i> Role</span>
+          <span class="text-white small fw-semibold text-capitalize">{{ user.role }}</span>
+        </div>
+        <div class="d-flex justify-content-between py-2">
+          <span class="text-secondary small"><i class="bi bi-fingerprint me-2"></i> User ID</span>
+          <span class="font-monospace text-secondary small" style="font-size: 0.7rem;">{{ user.id }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    {% if reader %}
+    <!-- Reader Profile Card -->
+    <div class="glass-panel p-4 mb-4 info-card">
+      <h4 class="text-white brand-font mb-4 d-flex align-items-center gap-2">
+        <i class="bi bi-card-heading text-info"></i> Reader Profile
+      </h4>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="p-3 rounded bg-white bg-opacity-5 border border-secondary border-opacity-10">
+            <span class="text-secondary small d-block mb-1">Full Name</span>
+            <span class="text-white fw-semibold">{{ reader.reader_name }}</span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="p-3 rounded bg-white bg-opacity-5 border border-secondary border-opacity-10">
+            <span class="text-secondary small d-block mb-1">Reference ID</span>
+            <span class="text-white font-monospace">{{ reader.reference_id }}</span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="p-3 rounded bg-white bg-opacity-5 border border-secondary border-opacity-10">
+            <span class="text-secondary small d-block mb-1">Contact</span>
+            <span class="text-white">{{ reader.reader_contact }}</span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="p-3 rounded bg-white bg-opacity-5 border border-secondary border-opacity-10">
+            <span class="text-secondary small d-block mb-1">Address</span>
+            <span class="text-white small">{{ reader.reader_address }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rental Activity Stats -->
+    <div class="glass-panel p-4 info-card">
+      <h4 class="text-white brand-font mb-4 d-flex align-items-center gap-2">
+        <i class="bi bi-bar-chart-line text-warning"></i> My Activity
+      </h4>
+      <div class="row g-3">
+        <div class="col-4">
+          <div class="text-center p-3 rounded bg-white bg-opacity-5 border border-secondary border-opacity-10">
+            <h3 class="text-white fw-bold mb-1">{{ total_rentals }}</h3>
+            <span class="text-secondary small">Total Rentals</span>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="text-center p-3 rounded border" style="background: rgba(6, 182, 212, 0.05); border-color: rgba(6, 182, 212, 0.15) !important;">
+            <h3 class="text-info fw-bold mb-1">{{ active_rentals }}</h3>
+            <span class="text-secondary small">Active Now</span>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="text-center p-3 rounded border" style="background: rgba(16, 185, 129, 0.05); border-color: rgba(16, 185, 129, 0.15) !important;">
+            <h3 class="text-success fw-bold mb-1">{{ returned_rentals }}</h3>
+            <span class="text-secondary small">Returned</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 d-flex gap-2">
+        <a href="/my-bag" class="btn btn-gradient flex-grow-1 d-flex align-items-center justify-content-center gap-2">
+          <i class="bi bi-bag-heart"></i> View My Bag
+        </a>
+        <a href="/history" class="btn btn-glass flex-grow-1 d-flex align-items-center justify-content-center gap-2">
+          <i class="bi bi-clock-history"></i> Rental History
+        </a>
+      </div>
+    </div>
+
+    {% else %}
+    <!-- Admin Info Card -->
+    <div class="glass-panel p-5 h-100 d-flex flex-column justify-content-center info-card">
+      <h4 class="text-white brand-font mb-3 d-flex align-items-center gap-2">
+        <i class="bi bi-shield-check text-warning"></i> Administrator Access
+      </h4>
+      <p class="text-secondary mb-4">As an admin, you have full access to manage books, readers, and rental operations across the entire BOOKELETED platform.</p>
+      
+      <div class="row g-3">
+        <div class="col-6">
+          <a href="/books" class="btn btn-gradient w-100 py-3 d-flex flex-column align-items-center gap-1">
+            <i class="bi bi-journal-bookmark-fill fs-4"></i>
+            <span class="small">Manage Books</span>
+          </a>
+        </div>
+        <div class="col-6">
+          <a href="/readers" class="btn btn-glass w-100 py-3 d-flex flex-column align-items-center gap-1">
+            <i class="bi bi-people-fill fs-4"></i>
+            <span class="small">Manage Readers</span>
+          </a>
+        </div>
+        <div class="col-6">
+          <a href="/history" class="btn btn-glass w-100 py-3 d-flex flex-column align-items-center gap-1">
+            <i class="bi bi-clock-history fs-4"></i>
+            <span class="small">All History</span>
+          </a>
+        </div>
+        <div class="col-6">
+          <a href="/my-bag" class="btn btn-glass w-100 py-3 d-flex flex-column align-items-center gap-1">
+            <i class="bi bi-bag-heart fs-4"></i>
+            <span class="small">Active Rentals</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
